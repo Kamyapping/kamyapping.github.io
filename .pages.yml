@@ -1,0 +1,167 @@
+# Pages CMS setup: the editing page for Kamyapping's website (app.pagescms.org).
+# It edits content.json; the site reads that file, so every Save updates the live site.
+
+media:
+  - name: videos
+    label: Videos
+    input: assets/clips
+    output: /assets/clips
+    extensions: [mp4]
+    maxsize: 90MB        # GitHub refuses files over 100MB
+    rename: safe
+  - name: images
+    label: Photos
+    input: assets/photos
+    output: /assets/photos
+    extensions: [jpg, jpeg, png, webp]
+    maxsize: 8MB
+    rename: safe
+
+content:
+  - name: website
+    label: My website
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - name: videos
+        label: My Work videos
+        description: 'Shown in this order. Drag to reorder. Download from Canva as **MP4** (1080p or 720p).'
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.category} · {fields.platform}'
+        fields:
+          - name: video
+            label: Video
+            type: file
+            required: true
+            options:
+              media: videos
+          - name: category
+            label: Category
+            type: select
+            required: true
+            options:
+              values:
+                - Product Review
+                - Tutorial
+                - Before / After
+                - Talking to Camera
+                - Unboxing / Haul
+                - Voiceover Ad
+                - AM / PM Routine
+                - Honest First Impressions
+                - Fragrance Review
+          - name: platform
+            label: Posted on
+            type: select
+            required: true
+            default: instagram
+            options:
+              values:
+                - { value: instagram, label: Instagram }
+                - { value: tiktok, label: TikTok }
+          - name: post
+            label: Link to the post
+            description: 'Paste the Instagram or TikTok link. Leave empty to send people to your profile.'
+            type: string
+          - name: poster
+            label: Cover picture (optional)
+            description: 'A still shown before the video plays. Leave empty and the first frame is used.'
+            type: image
+            options:
+              media: images
+
+      - name: videos_shown_first
+        label: Videos shown before "Show more"
+        type: number
+        default: 8
+        options:
+          min: 2
+          max: 24
+
+      - name: headshots
+        label: Top photos (they take turns in the red frame)
+        type: image
+        list: true
+        options:
+          media: images
+
+      - name: photos
+        label: Photo Wall
+        type: image
+        list: true
+        options:
+          media: images
+
+      - name: brands
+        label: Brands I've worked with
+        description: 'Add a logo picture, or just the name until you have one.'
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Brand name
+            type: string
+            required: true
+          - name: logo
+            label: Logo (optional)
+            type: image
+            options:
+              media: images
+
+      - name: numbers
+        label: The Numbers
+        description: 'Add an Instagram insights screenshot, or type the figures.'
+        type: object
+        list: true
+        fields:
+          - name: screenshot
+            label: Screenshot (optional, replaces the typed figures)
+            type: image
+            options:
+              media: images
+          - name: label
+            label: What it counts
+            type: string
+          - name: detail
+            label: Small line under it
+            type: string
+          - name: value
+            label: Number
+            type: string
+          - name: caption
+            label: Caption under the strip
+            type: string
+
+      - name: services
+        label: Services (red card and moving strip)
+        description: '12 fit the circle best.'
+        type: string
+        list: true
+
+      - name: site
+        label: Email and social links
+        type: object
+        fields:
+          - name: email
+            label: Email
+            type: string
+            required: true
+          - name: instagram
+            label: Instagram profile link
+            type: string
+            required: true
+          - name: tiktok
+            label: TikTok profile link
+            type: string
+            required: true
+
+      - name: categories
+        label: Category button order
+        description: 'Must match the category names above. Ask Claude to add a new category.'
+        type: string
+        list: true
+        hidden: true

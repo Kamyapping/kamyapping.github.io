@@ -1,0 +1,204 @@
+{
+  "site": {
+    "email": "createwithkamya@gmail.com",
+    "instagram": "https://www.instagram.com/kamyapping/",
+    "tiktok": "https://www.tiktok.com/@kamyapping"
+  },
+  "videos": [
+    {
+      "video": "/assets/clips/v1.mp4",
+      "poster": "/assets/posters/v1.jpg",
+      "category": "Product Review",
+      "platform": "instagram",
+      "post": ""
+    },
+    {
+      "video": "/assets/clips/v2.mp4",
+      "poster": "/assets/posters/v2.jpg",
+      "category": "Talking to Camera",
+      "platform": "tiktok",
+      "post": ""
+    },
+    {
+      "video": "/assets/clips/v3.mp4",
+      "poster": "/assets/posters/v3.jpg",
+      "category": "AM / PM Routine",
+      "platform": "instagram",
+      "post": ""
+    },
+    {
+      "video": "/assets/clips/v4.mp4",
+      "poster": "/assets/posters/v4.jpg",
+      "category": "Before / After",
+      "platform": "tiktok",
+      "post": ""
+    },
+    {
+      "video": "/assets/clips/v5.mp4",
+      "poster": "/assets/posters/v5.jpg",
+      "category": "Unboxing / Haul",
+      "platform": "instagram",
+      "post": ""
+    },
+    {
+      "video": "/assets/clips/v6.mp4",
+      "poster": "/assets/posters/v6.jpg",
+      "category": "Tutorial",
+      "platform": "tiktok",
+      "post": ""
+    },
+    {
+      "video": "/assets/clips/v7.mp4",
+      "poster": "/assets/posters/v7.jpg",
+      "category": "Honest First Impressions",
+      "platform": "instagram",
+      "post": ""
+    },
+    {
+      "video": "/assets/clips/v8.mp4",
+      "poster": "/assets/posters/v8.jpg",
+      "category": "Voiceover Ad",
+      "platform": "tiktok",
+      "post": ""
+    },
+    {
+      "video": "/assets/clips/v9.mp4",
+      "poster": "/assets/posters/v9.jpg",
+      "category": "Fragrance Review",
+      "platform": "instagram",
+      "post": ""
+    },
+    {
+      "video": "/assets/clips/v10.mp4",
+      "poster": "/assets/posters/v10.jpg",
+      "category": "Product Review",
+      "platform": "tiktok",
+      "post": ""
+    },
+    {
+      "video": "/assets/clips/v11.mp4",
+      "poster": "/assets/posters/v11.jpg",
+      "category": "AM / PM Routine",
+      "platform": "instagram",
+      "post": ""
+    },
+    {
+      "video": "/assets/clips/v12.mp4",
+      "poster": "/assets/posters/v12.jpg",
+      "category": "Talking to Camera",
+      "platform": "tiktok",
+      "post": ""
+    }
+  ],
+  "videos_shown_first": 8,
+  "categories": [
+    "Product Review",
+    "Tutorial",
+    "Before / After",
+    "Talking to Camera",
+    "Unboxing / Haul",
+    "Voiceover Ad",
+    "AM / PM Routine",
+    "Honest First Impressions",
+    "Fragrance Review"
+  ],
+  "headshots": [
+    "/assets/photos/p09.jpg",
+    "/assets/photos/p08.jpg",
+    "/assets/photos/p03.jpg",
+    "/assets/photos/p12.jpg"
+  ],
+  "photos": [
+    "/assets/photos/p03.jpg",
+    "/assets/photos/p17.jpg",
+    "/assets/photos/p10.jpg",
+    "/assets/photos/p05.jpg",
+    "/assets/photos/p12.jpg",
+    "/assets/photos/p06.jpg",
+    "/assets/photos/p02.jpg",
+    "/assets/photos/p16.jpg",
+    "/assets/photos/p18.jpg",
+    "/assets/photos/p14.jpg",
+    "/assets/photos/p11.jpg",
+    "/assets/photos/p04.jpg"
+  ],
+  "brands": [
+    {
+      "name": "Brand logo",
+      "logo": ""
+    },
+    {
+      "name": "Brand logo",
+      "logo": ""
+    },
+    {
+      "name": "Brand logo",
+      "logo": ""
+    },
+    {
+      "name": "Brand logo",
+      "logo": ""
+    },
+    {
+      "name": "Brand logo",
+      "logo": ""
+    },
+    {
+      "name": "Brand logo",
+      "logo": ""
+    },
+    {
+      "name": "Brand logo",
+      "logo": ""
+    },
+    {
+      "name": "Brand logo",
+      "logo": ""
+    },
+    {
+      "name": "Brand logo",
+      "logo": ""
+    },
+    {
+      "name": "Brand logo",
+      "logo": ""
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Accounts reached",
+      "detail": "Last 30 days",
+      "value": "30K–40K",
+      "caption": "Account insights, last 30 days",
+      "screenshot": ""
+    },
+    {
+      "label": "Views",
+      "detail": "Top reel",
+      "value": "4K",
+      "caption": "Top reel on Kamyapping",
+      "screenshot": ""
+    },
+    {
+      "label": "Views",
+      "detail": "Top reel, 2024",
+      "value": "—",
+      "caption": "Reel from my earlier account (2024)",
+      "screenshot": ""
+    }
+  ],
+  "services": [
+    "UGC Videos",
+    "Product Reviews",
+    "Tutorials",
+    "Before & After",
+    "Unboxings & Hauls",
+    "Voiceover Ads",
+    "Talking to Camera",
+    "AM / PM Routines",
+    "Honest First Impressions",
+    "Fragrance Reviews",
+    "Product Photos",
+    "Hooks for Ads"
+  ]
+}
