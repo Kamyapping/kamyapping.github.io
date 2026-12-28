@@ -4,7 +4,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const src = p => (p || "").replace(/^\//, "");  // the editor saves "/assets/..."; relative paths work on any host
 
-fetch("content.json", { cache: "no-cache" }).then(r => r.json()).then(start)
+CONTENT.then(start)  // fetched in index.html
   .catch(err => console.error("content.json could not be read", err));
 
 function start(C) {
@@ -55,13 +55,17 @@ addEventListener("resize", fitLogo);
 
 // ---------- hero: headshots take turns in the frame ----------
 const shuffle = $(".shuffle");
-shuffle.innerHTML = HEADSHOTS.map((h, i) => `<img src="${src(h)}" alt="${i ? "" : "Kamya smiling"}"${i ? ' loading="lazy"' : ' class="on" fetchpriority="high"'}>`).join("");
+shuffle.innerHTML = HEADSHOTS.map((h, i) => `<img ${i ? "data-src" : "src"}="${src(h)}" alt="${i ? "" : "Kamya smiling"}"${i ? "" : ' class="on" fetchpriority="high"'}>`).join("");
 if (!reduce) {
   const imgs = [...shuffle.children];
+  // the other headshots wait until the page itself has loaded
+  const loadRest = () => imgs.slice(1).forEach(im => { im.src = im.dataset.src; });
+  document.readyState === "complete" ? loadRest() : addEventListener("load", loadRest);
   let i = 0;
   setInterval(() => {
     if (document.hidden) return;
-    const was = imgs[i];
+    const was = imgs[i], next = imgs[(i + 1) % imgs.length];
+    if (!next.complete || !next.naturalWidth) return;  // still downloading: keep the current photo
     was.classList.remove("on"); was.classList.add("out");
     setTimeout(() => was.classList.remove("out"), 1100);
     i = (i + 1) % imgs.length;
@@ -78,7 +82,7 @@ cats.innerHTML = `<button class="cat" type="button" data-c="all" aria-pressed="t
 vids.innerHTML = VIDEOS.map(v => {
   const ig = v.platform !== "tiktok", label = v.category || "";
   // no still picture? load just enough to show the first frame instead
-  const media = v.poster ? `src="${src(v.video)}" poster="${src(v.poster)}" preload="none"` : `src="${src(v.video)}#t=0.1" preload="metadata"`;
+  const media = v.poster ? `src="${src(v.video)}" data-poster="${src(v.poster)}" preload="none"` : `src="${src(v.video)}#t=0.1" preload="metadata"`;
   return `<article class="vid" data-c="${catKey(label)}"><div class="frame">
     <video ${media} muted loop playsinline aria-label="${esc(label)} video"></video>
     <button class="snd" type="button" aria-label="Sound on" aria-pressed="false"><svg class="s-off" aria-hidden="true"><use href="#i-muted"/></svg><svg class="s-on" aria-hidden="true"><use href="#i-sound"/></svg></button></div>
@@ -90,6 +94,9 @@ const onScreen = new Set();
 const playIfReady = v => { if (onScreen.has(v) && !v.closest(".vid").hidden && !reduce) v.play().catch(() => {}); else v.pause(); };
 const vio = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target); playIfReady(e.target); }), { rootMargin: "100px" });
 $$(".vid video").forEach(v => vio.observe(v));
+// cover pictures download shortly before they scroll into view
+const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; pio.unobserve(e.target); } }), { rootMargin: "800px" });
+$$("video[data-poster]").forEach(v => pio.observe(v));
 
 vids.addEventListener("click", e => {
   const b = e.target.closest(".snd"); if (!b) return;
@@ -139,8 +146,8 @@ $(".beads").innerHTML = [..."KAMYA"].map(c => `<span class="bead" aria-hidden="t
 // ---------- photo wall: a strip that drifts, drag or use the arrows ----------
 {
   const track = $(".track"), holder = track.querySelector(".track-cards");
-  holder.innerHTML = PHOTOS.map(p => `<div class="card"><div class="polaroid"><img src="${src(p)}" alt="" loading="lazy"></div></div>`).join("");
-  const cards = [...holder.children], n = cards.length;
+  holder.innerHTML = PHOTOS.map(p => `<div class="card"><div class="polaroid"><img data-src="${src(p)}" alt="" decoding="async"></div></div>`).join("");
+  const cards = [...holder.children], n = cards.length, pics = cards.map(c => c.querySelector("img"));
   let offset = 0, target = null, paused = false, drag = null, last = performance.now(), spacing = 230, visible = false;
   const measure = () => { spacing = cards[0].offsetWidth * 0.92; };
   const frame = now => {
@@ -155,6 +162,8 @@ $(".beads").innerHTML = [..."KAMYA"].map(c => `<span class="bead" aria-hidden="t
         let pos = ((i * spacing - offset) % total + total) % total;
         if (pos > total / 2) pos -= total;
         const ad = Math.abs(pos) / spacing;
+        // each photo downloads just before it drifts into view
+        if (Math.abs(pos) < half + spacing * 2 && pics[i].dataset.src) { pics[i].src = pics[i].dataset.src; delete pics[i].dataset.src; }
         const tilt = (ad > 0.3 ? ((i * 5) % 9) - 4 : 0) * Math.min(1, ad);
         el.style.transform = `translateX(${pos}px) scale(${Math.max(0.55, 1 - ad * 0.14)}) rotate(${tilt}deg)`;
         el.style.zIndex = 400 - Math.round(ad * 10);
@@ -163,8 +172,8 @@ $(".beads").innerHTML = [..."KAMYA"].map(c => `<span class="bead" aria-hidden="t
     }
     requestAnimationFrame(frame);
   };
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(track);
-  measure(); visible = true; requestAnimationFrame(frame);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: "800px" }).observe(track);
+  measure(); requestAnimationFrame(frame);
   addEventListener("resize", measure);
   track.addEventListener("mouseenter", () => { paused = true; });
   track.addEventListener("mouseleave", () => { paused = false; });

@@ -113,6 +113,7 @@ h2{font-family:var(--head);font-weight:400;font-size:clamp(44px,6vw,68px);line-h
 .folder .tabname{position:absolute;left:26px;top:-34px;font-family:var(--logo);font-size:25px;line-height:1.1;color:var(--cream);white-space:nowrap}
 .about-photos{position:relative;height:470px}
 .about-photos .p1{position:absolute;left:0;top:10px;width:250px;height:310px;transform:rotate(-3deg)}
+.about-photos .p2 img{object-position:center bottom}
 .about-photos .p2{position:absolute;right:0;top:206px;width:170px;height:210px;transform:rotate(5deg)}
 /* cow clip: the top corners of its wide part line up with the top of the photo card */
 .pclip{position:absolute;z-index:4;width:96px;left:50%;top:-54px;margin-left:-48px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
