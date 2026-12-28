@@ -124,6 +124,7 @@ h2{font-family:var(--head);font-weight:400;font-size:clamp(44px,6vw,68px);line-h
 .about-text h2{margin-bottom:14px;position:relative}
 .quote{position:absolute;left:-46px;top:-30px;font-family:var(--head);font-size:110px;line-height:1;color:var(--c1)}
 .bio{font-size:19px;max-width:46ch;margin:0 0 26px}
+.bio:has(+ .bio){margin-bottom:12px}
 .rows{border-top:1.5px solid rgba(255,246,234,.28);margin:0}
 .row{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:13px 0;border-bottom:1.5px solid rgba(255,246,234,.28);font-size:16px}
 .row dt{font-weight:600;color:var(--c1)}
@@ -143,17 +144,20 @@ h2{font-family:var(--head);font-weight:400;font-size:clamp(44px,6vw,68px);line-h
 .arr svg{width:20px;height:20px}
 
 /* ---------- brands ---------- */
-.logos{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.logo-tile{height:96px;border-radius:16px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:14px;color:var(--soft);letter-spacing:.02em}
-.logo-tile span{opacity:.7}
-.logo-tile{overflow:hidden}
-.logo-tile img{display:block;max-width:78%;max-height:58px;width:auto;height:auto;object-fit:contain}
+/* circles and rounded rectangles share one height; rectangles stretch a little so every row ends level */
+.logos{--h:112px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.logo-tile{height:var(--h);flex:1 1 195px;max-width:260px;border-radius:20px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;overflow:hidden;font-weight:600;font-size:14px;text-align:center;color:var(--soft)}
+.logo-tile.circle{flex:0 0 var(--h);border-radius:50%}
+.logo-tile img{display:block;width:76%;height:50%;object-fit:contain}
+.logo-tile.circle img{width:72%}
 
 /* ---------- numbers + what can I do for you ---------- */
 #numbers{background:var(--c2);padding:64px 0}
 #numbers .head{margin-bottom:26px}
-/* TikTok | red card | Instagram: outer columns are equal and all three share one height */
-.nums-grid{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:32px;align-items:stretch}
+/* screenshots on the left, red card on the right: two boxes of the same width and height */
+.nums-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:stretch}
+.nums-panel{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px;background:var(--paper);border-radius:26px;box-shadow:0 20px 34px -22px rgba(0,0,0,.55)}
+.nums-grid>*{min-height:500px}
 .strips{display:flex;flex-direction:column;gap:12px;min-width:0}
 .strips h3{display:flex;align-items:center;justify-content:center;gap:9px;margin:0;font:700 19px/1.2 var(--body)}
 .strips h3 img{width:26px;height:26px;object-fit:contain}
@@ -172,8 +176,10 @@ h2{font-family:var(--head);font-weight:400;font-size:clamp(44px,6vw,68px);line-h
 .sv{position:absolute;left:var(--x);top:var(--y);transform:translate(var(--tx),-50%) rotate(var(--rot));font-family:var(--script);font-size:20px;line-height:1.05;color:var(--cream);width:max-content;max-width:104px}
 .sv::before{content:"✦ ";color:var(--c1);font-size:.8em}
 .sv[data-nw]{white-space:nowrap;max-width:none}
-@media (min-width:1061px){.cando-mid{width:46%}.cando h3{font-size:33px}.rates{height:52px;padding:0 20px;font-size:16px}.sv{font-size:17px;max-width:86px}}
-@media (min-width:1061px) and (max-width:1240px){.cando h3{font-size:27px}.cando-mid{width:44%;gap:12px}.rates{height:46px;padding:0 15px;font-size:14px}.sv{font-size:15px;max-width:74px}}
+@media (min-width:1061px) and (max-width:1150px){.logos{--h:104px}.logo-tile{flex-basis:170px}}
+@media (min-width:761px){.sv{font-size:17px;max-width:84px}}
+@media (min-width:900px) and (max-width:1240px){.cando h3{font-size:32px}.rates{height:50px;padding:0 20px;font-size:16px}}
+@media (min-width:761px) and (max-width:899px){.nums-grid{grid-template-columns:minmax(0,560px);justify-content:center}}
 
 /* ---------- let's work together ---------- */
 #contact{padding-bottom:0;scroll-margin-top:34px} /* keep the wave + ring in view after "Contact" */
@@ -229,9 +235,9 @@ h2{font-family:var(--head);font-weight:400;font-size:clamp(44px,6vw,68px);line-h
   .folder{grid-template-columns:270px 1fr;gap:36px;padding:48px 40px}
   .about-photos .p1{width:210px;height:262px}
   .about-photos .p2{width:140px;height:174px;top:190px}
-  .nums-grid{grid-template-columns:1fr 1fr;gap:36px 24px}
-  .cando{order:3;grid-column:1/-1;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center}
-  .logos{grid-template-columns:repeat(4,1fr)}
+  .nums-grid{gap:24px}
+  .logos{--h:96px;gap:14px}
+  .logo-tile{flex-basis:168px}
 }
 
 /* ---------- phone ---------- */
@@ -295,14 +301,18 @@ h2{font-family:var(--head);font-weight:400;font-size:clamp(44px,6vw,68px);line-h
   .row{grid-template-columns:1fr;gap:2px;padding:11px 0}
   .track{height:320px}
   .track .card{width:200px;height:256px;margin:-128px 0 0 -100px}
-  .logos{grid-template-columns:repeat(2,1fr);gap:12px}
-  .logo-tile{height:76px}
-  .logo-tile img{max-height:44px}
+  .logos{--h:80px;gap:10px}
+  .logo-tile{flex-basis:112px;max-width:180px;border-radius:16px}
   #numbers{padding:52px 0}
-  .nums-grid{grid-template-columns:1fr;gap:40px}
+  .nums-grid{grid-template-columns:1fr;gap:22px}
+  .nums-grid>*{min-height:0}
+  .nums-panel{gap:10px;padding:14px;border-radius:22px}
+  .strips{gap:9px}
+  .strips h3{font-size:16px;gap:6px}
+  .strip .shot{border-radius:10px}
   .ig-line{padding:12px 16px}
   .ig-line b{font-size:20px}
-  .cando{order:3;aspect-ratio:1/1.18}
+  .cando{aspect-ratio:1/1.18}
   .cando-mid{width:46%;gap:12px}
   .cando h3{font-size:29px}
   .rates{height:50px;padding:0 18px;font-size:15px}
@@ -331,9 +341,11 @@ h2{font-family:var(--head);font-weight:400;font-size:clamp(44px,6vw,68px);line-h
   .cando .rates{height:42px;padding:0 11px;font-size:12.5px}
   .cando .sv{font-size:12px!important;max-width:60px!important}
 }
+@media (max-width:400px){
+  .cando .sv{font-size:13px;max-width:70px}
+}
 @media (max-width:360px){
   .hero h1{font-size:54px}
-  .cando .sv{font-size:13px;max-width:70px}
   .cando h3{font-size:25px}
 }
 

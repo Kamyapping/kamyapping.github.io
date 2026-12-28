@@ -134,7 +134,7 @@ cats.addEventListener("click", e => {
 paintVideos();
 
 // ---------- brands: a logo picture, or the brand's name until there is one ----------
-$(".logos").innerHTML = (C.brands || []).map(b => `<div class="logo-tile">${b.logo ? `<img src="${src(b.logo)}" alt="${esc(b.name)}" loading="lazy">` : `<span>${esc(b.name)}</span>`}</div>`).join("");
+$(".logos").innerHTML = (C.brands || []).map(b => `<div class="logo-tile${b.shape === "circle" ? " circle" : ""}"${b.background ? ` style="background:${esc(b.background)}"` : ""}>${b.logo ? `<img src="${src(b.logo)}" alt="${esc(b.name)}" loading="lazy">` : `<span>${esc(b.name)}</span>`}</div>`).join("");
 
 // ---------- numbers: TikTok on one side, Instagram on the other; a screenshot or typed-in figures ----------
 // not lazy: their height sets the section's height, so loading late would make the page jump
@@ -194,7 +194,7 @@ $(".beads").innerHTML = [..."KAMYA"].map(c => `<span class="bead" aria-hidden="t
 
 // ---------- services in a circle around "What can I do for you?" ----------
 {
-  const cando = $(".cando"), phone = matchMedia("(max-width:760px), (min-width:1061px)")  /* sizes where the card is tall and narrow */;
+  const cando = $(".cando"), phone = matchMedia("(max-width:760px)");
   const place = () => {
     cando.querySelectorAll(".sv").forEach(e => e.remove());
     const rx = phone.matches ? 25 : 27, ry = phone.matches ? 39 : 38, step = 360 / SERVICES.length;

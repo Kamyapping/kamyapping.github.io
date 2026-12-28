@@ -103,16 +103,16 @@
     "Fragrance Review"
   ],
   "headshots": [
-    "/assets/photos/top-olive-top-smile.webp",
+    "/assets/photos/top-red-jersey.webp",
     "/assets/photos/top-waterfall.webp",
     "/assets/photos/top-thumbs-up.webp",
     "/assets/photos/top-graduation.webp",
     "/assets/photos/top-mountain-town.webp",
-    "/assets/photos/top-red-jersey.webp",
     "/assets/photos/top-pink-lehenga.webp",
-    "/assets/photos/top-black-tee.webp",
+    "/assets/photos/top-forest-trail.webp",
     "/assets/photos/top-garden-sign.webp",
     "/assets/photos/top-sunglasses.webp",
+    "/assets/photos/top-navy-hoodie.webp",
     "/assets/photos/top-car-white-tee.webp"
   ],
   "photos": [
@@ -146,44 +146,154 @@
   ],
   "brands": [
     {
-      "name": "Brand logo",
-      "logo": ""
+      "name": "Abib",
+      "logo": "/assets/photos/logo-abib.svg",
+      "shape": "circle",
+      "background": ""
     },
     {
-      "name": "Brand logo",
-      "logo": ""
+      "name": "Arencia",
+      "logo": "/assets/photos/logo-arencia.webp",
+      "shape": "rectangle",
+      "background": ""
     },
     {
-      "name": "Brand logo",
-      "logo": ""
+      "name": "AXIS-Y",
+      "logo": "/assets/photos/logo-axisy.webp",
+      "shape": "rectangle",
+      "background": ""
     },
     {
-      "name": "Brand logo",
-      "logo": ""
+      "name": "Beauty by Earth",
+      "logo": "/assets/photos/logo-bbe.webp",
+      "shape": "rectangle",
+      "background": ""
     },
     {
-      "name": "Brand logo",
-      "logo": ""
+      "name": "Beauty of Joseon",
+      "logo": "/assets/photos/logo-boj.webp",
+      "shape": "rectangle",
+      "background": ""
     },
     {
-      "name": "Brand logo",
-      "logo": ""
+      "name": "celimax",
+      "logo": "/assets/photos/logo-celimax.webp",
+      "shape": "circle",
+      "background": ""
     },
     {
-      "name": "Brand logo",
-      "logo": ""
+      "name": "Cetaphil",
+      "logo": "/assets/photos/logo-cetaphil.webp",
+      "shape": "circle",
+      "background": ""
     },
     {
-      "name": "Brand logo",
-      "logo": ""
+      "name": "Dear Dahlia",
+      "logo": "/assets/photos/logo-deardahlia.webp",
+      "shape": "rectangle",
+      "background": ""
     },
     {
-      "name": "Brand logo",
-      "logo": ""
+      "name": "Dr.ato",
+      "logo": "/assets/photos/logo-drato.webp",
+      "shape": "rectangle",
+      "background": ""
     },
     {
-      "name": "Brand logo",
-      "logo": ""
+      "name": "Dr.G",
+      "logo": "/assets/photos/logo-drg.webp",
+      "shape": "circle",
+      "background": ""
+    },
+    {
+      "name": "Frankly",
+      "logo": "/assets/photos/logo-frankly.webp",
+      "shape": "rectangle",
+      "background": ""
+    },
+    {
+      "name": "Fully",
+      "logo": "/assets/photos/logo-fully.webp",
+      "shape": "circle",
+      "background": ""
+    },
+    {
+      "name": "Grounded",
+      "logo": "/assets/photos/logo-grounded.webp",
+      "shape": "rectangle",
+      "background": ""
+    },
+    {
+      "name": "haruharu wonder",
+      "logo": "/assets/photos/logo-haruharu.webp",
+      "shape": "rectangle",
+      "background": ""
+    },
+    {
+      "name": "House of Hur",
+      "logo": "/assets/photos/logo-hur.webp",
+      "shape": "circle",
+      "background": "#B56366"
+    },
+    {
+      "name": "Kaine",
+      "logo": "/assets/photos/logo-kaine.webp",
+      "shape": "circle",
+      "background": ""
+    },
+    {
+      "name": "Mary & May",
+      "logo": "/assets/photos/logo-marymay.webp",
+      "shape": "rectangle",
+      "background": ""
+    },
+    {
+      "name": "medicube",
+      "logo": "/assets/photos/logo-medicube.svg",
+      "shape": "rectangle",
+      "background": ""
+    },
+    {
+      "name": "Meditherapy",
+      "logo": "/assets/photos/logo-meditherapy.webp",
+      "shape": "rectangle",
+      "background": ""
+    },
+    {
+      "name": "mixsoon",
+      "logo": "/assets/photos/logo-mixsoon.webp",
+      "shape": "circle",
+      "background": ""
+    },
+    {
+      "name": "PanOxyl",
+      "logo": "/assets/photos/logo-panoxyl.webp",
+      "shape": "circle",
+      "background": "#004FB3"
+    },
+    {
+      "name": "Purito Seoul",
+      "logo": "/assets/photos/logo-purito.svg",
+      "shape": "circle",
+      "background": ""
+    },
+    {
+      "name": "SKIN1004",
+      "logo": "/assets/photos/logo-skin1004.webp",
+      "shape": "rectangle",
+      "background": ""
+    },
+    {
+      "name": "Unjunkd",
+      "logo": "/assets/photos/logo-unjunkd.webp",
+      "shape": "circle",
+      "background": "#3B3833"
+    },
+    {
+      "name": "Veganifect",
+      "logo": "/assets/photos/logo-veganifect.webp",
+      "shape": "circle",
+      "background": "#9CAD99"
     }
   ],
   "numbers": [

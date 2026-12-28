@@ -13,7 +13,7 @@ media:
     label: Photos
     input: assets/photos
     output: /assets/photos
-    extensions: [jpg, jpeg, png, webp]
+    extensions: [jpg, jpeg, png, webp, svg]
     maxsize: 8MB
     rename: safe
 
@@ -111,6 +111,17 @@ content:
             type: image
             options:
               media: images
+          - name: shape
+            label: Shape
+            type: select
+            default: rectangle
+            options:
+              values:
+                - { value: rectangle, label: Rectangle (best for long names) }
+                - { value: circle, label: Circle (best for short names) }
+          - name: background
+            label: 'Background colour (optional, like #004FB3, for white logos)'
+            type: string
 
       - name: numbers
         label: The Numbers
@@ -119,14 +130,14 @@ content:
         list: true
         fields:
           - name: platform
-            label: Which side
+            label: Which app
             type: select
             required: true
             default: instagram
             options:
               values:
-                - { value: tiktok, label: TikTok (left) }
-                - { value: instagram, label: Instagram (right) }
+                - { value: tiktok, label: TikTok }
+                - { value: instagram, label: Instagram }
           - name: screenshot
             label: Screenshot (optional, replaces the typed figures)
             type: image
