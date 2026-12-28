@@ -118,6 +118,15 @@ content:
         type: object
         list: true
         fields:
+          - name: platform
+            label: Which side
+            type: select
+            required: true
+            default: instagram
+            options:
+              values:
+                - { value: tiktok, label: TikTok (left) }
+                - { value: instagram, label: Instagram (right) }
           - name: screenshot
             label: Screenshot (optional, replaces the typed figures)
             type: image

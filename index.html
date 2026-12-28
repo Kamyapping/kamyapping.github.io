@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Cherry+Bomb+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&family=Shrikhand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 <script>
 // start the content and the first photo downloading while the rest of the page loads
 window.CONTENT = fetch("content.json", { cache: "no-cache" }).then(r => r.json());
@@ -133,13 +133,14 @@ CONTENT.then(c => { const i = new Image(); i.fetchPriority = "high"; i.src = c.h
 
 <!-- NUMBERS + WHAT CAN I DO FOR YOU -->
 <section id="numbers">
-  <div class="wrap nums-grid">
-    <div class="stats">
-      <div class="head"><h2>The Numbers</h2><span class="script">Real reach, real people</span></div>
-      <div class="strips"></div>
-    </div>
+  <div class="wrap">
+    <div class="head"><h2>The Numbers</h2><span class="script">Real reach, real people</span></div>
+    <div class="nums-grid">
+    <div class="strips" data-p="tiktok"></div>
     <div class="cando">
       <div class="cando-mid"><h3>What can I do for you?</h3><a class="btn cream rates" data-link="email-rates" href="#">Ask for rates ♡</a></div>
+    </div>
+    <div class="strips" data-p="instagram"></div>
     </div>
   </div>
   <div class="wave-edge" aria-hidden="true"></div>
@@ -183,6 +184,6 @@ CONTENT.then(c => { const i = new Image(); i.fetchPriority = "high"; i.src = c.h
 
 <a class="fab away" data-link="email" href="#"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
 
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

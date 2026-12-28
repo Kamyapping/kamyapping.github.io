@@ -58,10 +58,10 @@ const shuffle = $(".shuffle");
 shuffle.innerHTML = HEADSHOTS.map((h, i) => `<img ${i ? "data-src" : "src"}="${src(h)}" alt="${i ? "" : "Kamya smiling"}"${i ? "" : ' class="on" fetchpriority="high"'}>`).join("");
 if (!reduce) {
   const imgs = [...shuffle.children];
-  // the other headshots wait until the page itself has loaded
-  const loadRest = () => imgs.slice(1).forEach(im => { im.src = im.dataset.src; });
-  document.readyState === "complete" ? loadRest() : addEventListener("load", loadRest);
   let i = 0;
+  // download one headshot ahead, starting once the page itself has loaded
+  const loadNext = () => { const im = imgs[(i + 1) % imgs.length]; if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } };
+  document.readyState === "complete" ? loadNext() : addEventListener("load", loadNext);
   setInterval(() => {
     if (document.hidden) return;
     const was = imgs[i], next = imgs[(i + 1) % imgs.length];
@@ -70,6 +70,7 @@ if (!reduce) {
     setTimeout(() => was.classList.remove("out"), 1100);
     i = (i + 1) % imgs.length;
     imgs[i].classList.add("on");
+    loadNext();
   }, 2800);
 }
 
@@ -135,10 +136,14 @@ paintVideos();
 // ---------- brands: a logo picture, or the brand's name until there is one ----------
 $(".logos").innerHTML = (C.brands || []).map(b => `<div class="logo-tile">${b.logo ? `<img src="${src(b.logo)}" alt="${esc(b.name)}" loading="lazy">` : `<span>${esc(b.name)}</span>`}</div>`).join("");
 
-// ---------- numbers: an Instagram screenshot, or the typed-in figures ----------
-$(".strips").innerHTML = (C.numbers || []).map(n => `<figure class="strip">${n.screenshot
-  ? `<img class="shot" src="${src(n.screenshot)}" alt="${esc(n.label)}: ${esc(n.value)}" loading="lazy">`
-  : `<div class="ig-line"><span class="lbl">${esc(n.label)}<small>${esc(n.detail)}</small></span><b>${esc(n.value)}</b></div>`}<figcaption>${esc(n.caption)}</figcaption></figure>`).join("");
+// ---------- numbers: TikTok on one side, Instagram on the other; a screenshot or typed-in figures ----------
+// not lazy: their height sets the section's height, so loading late would make the page jump
+$$(".strips").forEach(col => {
+  const ig = col.dataset.p === "instagram", mine = (C.numbers || []).filter(n => (n.platform !== "tiktok") === ig);
+  col.innerHTML = `<h3><img src="assets/stk/${ig ? "ig" : "tt"}-red.webp" alt="" width="26" height="26">${ig ? "Instagram" : "TikTok"}</h3>` + mine.map(n => `<figure class="strip">${n.screenshot
+    ? `<img class="shot" src="${src(n.screenshot)}" alt="${esc([n.label, n.value].filter(Boolean).join(": "))}" fetchpriority="low">`
+    : `<div class="ig-line"><span class="lbl">${esc(n.label)}<small>${esc(n.detail)}</small></span><b>${esc(n.value)}</b></div>`}${n.caption ? `<figcaption>${esc(n.caption)}</figcaption>` : ""}</figure>`).join("");
+});
 
 // ---------- about: alphabet beads ----------
 $(".beads").innerHTML = [..."KAMYA"].map(c => `<span class="bead" aria-hidden="true">${c}</span>`).join("") + '<span class="bead h" aria-hidden="true">♥</span>';
@@ -189,7 +194,7 @@ $(".beads").innerHTML = [..."KAMYA"].map(c => `<span class="bead" aria-hidden="t
 
 // ---------- services in a circle around "What can I do for you?" ----------
 {
-  const cando = $(".cando"), phone = matchMedia("(max-width:760px)");
+  const cando = $(".cando"), phone = matchMedia("(max-width:760px), (min-width:1061px)")  /* sizes where the card is tall and narrow */;
   const place = () => {
     cando.querySelectorAll(".sv").forEach(e => e.remove());
     const rx = phone.matches ? 25 : 27, ry = phone.matches ? 39 : 38, step = 360 / SERVICES.length;
