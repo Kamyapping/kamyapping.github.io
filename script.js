@@ -92,7 +92,14 @@ vids.innerHTML = VIDEOS.map(v => {
 
 // videos play only while on screen (saves battery and data on phones)
 const onScreen = new Set();
-const playIfReady = v => { if (onScreen.has(v) && !v.closest(".vid").hidden && !reduce) v.play().catch(() => {}); else v.pause(); };
+const playIfReady = v => { if (onScreen.has(v) && !v.closest(".vid").hidden && !reduce) v.play().catch(e => { if (e.name === "NotAllowedError") v.parentElement.classList.add("blocked"); }); else v.pause(); };
+$$(".vid video").forEach(v => v.addEventListener("playing", () => v.parentElement.classList.remove("blocked")));
+// iPhones in Low Power Mode refuse autoplay until the visitor taps: the first tap anywhere starts every video
+document.addEventListener("click", () => {
+  if (!$(".frame.blocked")) return;
+  $$(".vid video").forEach(v => { if (v.paused && !onScreen.has(v)) v.load(); });  // load() inside a tap lifts the block; preload="none" keeps it from downloading
+  onScreen.forEach(playIfReady);
+});
 const vio = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target); playIfReady(e.target); }), { rootMargin: "100px" });
 $$(".vid video").forEach(v => vio.observe(v));
 // cover pictures download shortly before they scroll into view
@@ -180,8 +187,9 @@ $(".beads").innerHTML = [..."KAMYA"].map(c => `<span class="bead" aria-hidden="t
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: "800px" }).observe(track);
   measure(); requestAnimationFrame(frame);
   addEventListener("resize", measure);
-  track.addEventListener("mouseenter", () => { paused = true; });
-  track.addEventListener("mouseleave", () => { paused = false; });
+  // mouse only: a finger never "leaves", which would stop the wall for good
+  track.addEventListener("pointerenter", e => { paused = e.pointerType === "mouse"; });
+  track.addEventListener("pointerleave", () => { paused = false; });
   $$(".arr").forEach(b => b.addEventListener("click", () => {
     const base = target ?? Math.round(offset / spacing) * spacing;
     target = base + Number(b.dataset.d) * spacing;
@@ -219,13 +227,6 @@ $(".beads").innerHTML = [..."KAMYA"].map(c => `<span class="bead" aria-hidden="t
 // ---------- moving strip: every service ----------
 { const one = ["Skincare", "Makeup", ...SERVICES].map(s => `<span>${esc(s)}</span><em>✦</em>`).join(""); $(".marquee div").innerHTML = one + one; }
 
-// ---------- floating "Email me" (phones): hidden where an email button is already on screen ----------
-{
-  const fab = $(".fab"), seen = new Set();
-  const io = new IntersectionObserver(es => {
-    es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
-    fab.classList.toggle("away", seen.size > 0);
-  }, { rootMargin: "-30% 0px -30% 0px" });  // only counts when the section fills the middle of the screen
-  ["#hero", "#numbers", "#contact"].forEach(s => io.observe($(s)));
-}
+// ---------- below the footer phones show the page colour: match the footer there ----------
+new IntersectionObserver(es => document.documentElement.classList.toggle("at-end", es[0].isIntersecting)).observe($(".foot"));
 } // start
