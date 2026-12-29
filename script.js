@@ -85,9 +85,9 @@ vids.innerHTML = VIDEOS.map(v => {
   // no still picture? load just enough to show the first frame instead
   const media = v.poster ? `src="${src(v.video)}" data-poster="${src(v.poster)}" preload="none"` : `src="${src(v.video)}#t=0.1" preload="metadata"`;
   return `<article class="vid" data-c="${catKey(label)}"><div class="frame">
-    <video ${media} muted loop playsinline aria-label="${esc(label)} video"></video>
+    <video ${media} muted loop playsinline aria-label="${esc(label)} video by Kamya"></video>
     <button class="snd" type="button" aria-label="Sound on" aria-pressed="false"><svg class="s-off" aria-hidden="true"><use href="#i-muted"/></svg><svg class="s-on" aria-hidden="true"><use href="#i-sound"/></svg></button></div>
-    <div class="meta"><b>${esc(label)}</b><a href="${esc(v.post || (ig ? SITE.instagram : SITE.tiktok))}" target="_blank" rel="noopener">View post <img src="assets/stk/${ig ? "ig" : "tt"}-red.webp" alt="on ${ig ? "Instagram" : "TikTok"}"></a></div></article>`;
+    <div class="meta">${label ? `<b>${esc(label)}</b>` : ""}<a href="${esc(v.post || (ig ? SITE.instagram : SITE.tiktok))}" target="_blank" rel="noopener">View post <img src="assets/stk/${ig ? "ig" : "tt"}-red.webp" alt="on ${ig ? "Instagram" : "TikTok"}"></a></div></article>`;
 }).join("");
 
 // videos play only while on screen (saves battery and data on phones)
@@ -100,11 +100,11 @@ const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersectin
 $$("video[data-poster]").forEach(v => pio.observe(v));
 
 vids.addEventListener("click", e => {
-  const b = e.target.closest(".snd"); if (!b) return;
-  const v = b.parentElement.querySelector("video");
+  const f = e.target.closest(".frame"); if (!f) return;  // a tap anywhere on the video turns its sound on or off
+  const b = f.querySelector(".snd"), v = f.querySelector("video");
   if (v.muted) $$(".vid video").forEach(o => { if (o !== v && !o.muted) { o.muted = true; o.closest(".frame").querySelector(".snd").setAttribute("aria-pressed", "false"); } }); // one sound at a time
   v.muted = !v.muted;
-  if (!v.muted) v.play().catch(() => {});
+  if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }  // heard from the beginning, not mid-sentence
   b.setAttribute("aria-pressed", String(!v.muted));
   b.setAttribute("aria-label", v.muted ? "Sound on" : "Sound off");
 });

@@ -41,18 +41,21 @@ content:
               media: videos
           - name: category
             label: Category
+            description: 'Its button shows on the site only while a video uses it. Leave empty to show the video under "All" only.'
             type: select
-            required: true
             options:
               values:
+                - Talking to Camera
                 - Product Review
                 - Tutorial
                 - Before / After
-                - Talking to Camera
-                - Unboxing / Haul
-                - Voiceover Ad
-                - AM / PM Routine
                 - Honest First Impressions
+                - Voiceover Ad
+                - Transitions
+                - Texture + Swatches
+                - Unboxing / Haul
+                - Funny + Relatable
+                - AM / PM Routine
                 - Fragrance Review
           - name: platform
             label: Posted on

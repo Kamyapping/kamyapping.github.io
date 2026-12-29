@@ -6,100 +6,229 @@
   },
   "videos": [
     {
-      "video": "/assets/clips/v1.mp4",
-      "poster": "/assets/posters/v1.jpg",
+      "video": "/assets/clips/watery-vs-milky-toner.mp4",
+      "poster": "/assets/posters/watery-vs-milky-toner.webp",
+      "category": "Voiceover Ad",
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/Df2pDDnRvBn/"
+    },
+    {
+      "video": "/assets/clips/ep3-roundlab-real-routine.mp4",
+      "poster": "/assets/posters/ep3-roundlab-real-routine.webp",
+      "category": "Talking to Camera",
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/DhCdo4jxC9M/"
+    },
+    {
+      "video": "/assets/clips/fully-pores-before-after.mp4",
+      "poster": "/assets/posters/fully-pores-before-after.webp",
+      "category": "Before / After",
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/DgtFlkJxklM/"
+    },
+    {
+      "video": "/assets/clips/elf-full-face.mp4",
+      "poster": "/assets/posters/elf-full-face.webp",
+      "category": "Tutorial",
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/DgAe7t0xBMd/"
+    },
+    {
+      "video": "/assets/clips/ep2-purito-worth-the-hype.mp4",
+      "poster": "/assets/posters/ep2-purito-worth-the-hype.webp",
+      "category": "Talking to Camera",
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/DgyhKFFxANg/"
+    },
+    {
+      "video": "/assets/clips/cetaphil-moisturizing-duo.mp4",
+      "poster": "/assets/posters/cetaphil-moisturizing-duo.webp",
       "category": "Product Review",
       "platform": "instagram",
-      "post": ""
+      "post": "https://www.instagram.com/kamyapping/reel/DgRXH3IRyGG/"
     },
     {
-      "video": "/assets/clips/v2.mp4",
-      "poster": "/assets/posters/v2.jpg",
+      "video": "/assets/clips/ep4-axisy-serum.mp4",
+      "poster": "/assets/posters/ep4-axisy-serum.webp",
       "category": "Talking to Camera",
-      "platform": "tiktok",
-      "post": ""
-    },
-    {
-      "video": "/assets/clips/v3.mp4",
-      "poster": "/assets/posters/v3.jpg",
-      "category": "AM / PM Routine",
       "platform": "instagram",
-      "post": ""
+      "post": "https://www.instagram.com/kamyapping/reel/DhOfKn2RePv/"
     },
     {
-      "video": "/assets/clips/v4.mp4",
-      "poster": "/assets/posters/v4.jpg",
-      "category": "Before / After",
-      "platform": "tiktok",
-      "post": ""
-    },
-    {
-      "video": "/assets/clips/v5.mp4",
-      "poster": "/assets/posters/v5.jpg",
-      "category": "Unboxing / Haul",
+      "video": "/assets/clips/ep5-skin1004-ampoule.mp4",
+      "poster": "/assets/posters/ep5-skin1004-ampoule.webp",
+      "category": "Talking to Camera",
       "platform": "instagram",
-      "post": ""
+      "post": "https://www.instagram.com/kamyapping/reel/Dhbe5bDhX3D/"
     },
     {
-      "video": "/assets/clips/v6.mp4",
-      "poster": "/assets/posters/v6.jpg",
+      "video": "/assets/clips/fully-foaming-mask-steps.mp4",
+      "poster": "/assets/posters/fully-foaming-mask-steps.webp",
       "category": "Tutorial",
-      "platform": "tiktok",
-      "post": ""
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/DgsbkRFRFYr/"
     },
     {
-      "video": "/assets/clips/v7.mp4",
-      "poster": "/assets/posters/v7.jpg",
+      "video": "/assets/clips/elf-camo-blush-swatch.mp4",
+      "poster": "/assets/posters/elf-camo-blush-swatch.webp",
+      "category": "Texture + Swatches",
+      "platform": "tiktok",
+      "post": "https://www.tiktok.com/@kamyapping/video/7711435436702403892"
+    },
+    {
+      "video": "/assets/clips/byoma-milky-toner-makeup.mp4",
+      "poster": "/assets/posters/byoma-milky-toner-makeup.webp",
       "category": "Honest First Impressions",
       "platform": "instagram",
-      "post": ""
+      "post": "https://www.instagram.com/kamyapping/reel/DgDRJlORZvV/"
     },
     {
-      "video": "/assets/clips/v8.mp4",
-      "poster": "/assets/posters/v8.jpg",
-      "category": "Voiceover Ad",
-      "platform": "tiktok",
-      "post": ""
-    },
-    {
-      "video": "/assets/clips/v9.mp4",
-      "poster": "/assets/posters/v9.jpg",
-      "category": "Fragrance Review",
-      "platform": "instagram",
-      "post": ""
-    },
-    {
-      "video": "/assets/clips/v10.mp4",
-      "poster": "/assets/posters/v10.jpg",
+      "video": "/assets/clips/roundlab-acne-cleanser.mp4",
+      "poster": "/assets/posters/roundlab-acne-cleanser.webp",
       "category": "Product Review",
       "platform": "tiktok",
-      "post": ""
+      "post": "https://www.tiktok.com/@kamyapping/video/7715292809929985332"
     },
     {
-      "video": "/assets/clips/v11.mp4",
-      "poster": "/assets/posters/v11.jpg",
-      "category": "AM / PM Routine",
-      "platform": "instagram",
-      "post": ""
-    },
-    {
-      "video": "/assets/clips/v12.mp4",
-      "poster": "/assets/posters/v12.jpg",
-      "category": "Talking to Camera",
+      "video": "/assets/clips/subway-surf-transition.mp4",
+      "poster": "/assets/posters/subway-surf-transition.webp",
+      "category": "Transitions",
       "platform": "tiktok",
-      "post": ""
+      "post": "https://www.tiktok.com/@kamyapping/video/7701123725831195910"
+    },
+    {
+      "video": "/assets/clips/fully-clay-mask-pores.mp4",
+      "poster": "/assets/posters/fully-clay-mask-pores.webp",
+      "category": "Texture + Swatches",
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/DgwD1fvR2uy/"
+    },
+    {
+      "video": "/assets/clips/elf-cream-blush-stick.mp4",
+      "poster": "/assets/posters/elf-cream-blush-stick.webp",
+      "category": "Product Review",
+      "platform": "tiktok",
+      "post": "https://www.tiktok.com/@kamyapping/video/7714118043814677761"
+    },
+    {
+      "video": "/assets/clips/everyday-makeup-transition.mp4",
+      "poster": "/assets/posters/everyday-makeup-transition.webp",
+      "category": "Transitions",
+      "platform": "tiktok",
+      "post": "https://www.tiktok.com/@kamyapping/video/7706682844629814534"
+    },
+    {
+      "video": "/assets/clips/roundlab-effective-cleanser.mp4",
+      "poster": "/assets/posters/roundlab-effective-cleanser.webp",
+      "category": "Product Review",
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/Dg1IvYcxyis/"
+    },
+    {
+      "video": "/assets/clips/axisy-one-photo-nine-posts.mp4",
+      "poster": "/assets/posters/axisy-one-photo-nine-posts.webp",
+      "category": "Funny + Relatable",
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/DhGxpQ3RtCG/"
+    },
+    {
+      "video": "/assets/clips/ep1-fully-hook-rule.mp4",
+      "poster": "/assets/posters/ep1-fully-hook-rule.webp",
+      "category": "Talking to Camera",
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/DgqvOQexPfV/"
+    },
+    {
+      "video": "/assets/clips/elf-lip-stain-swatch.mp4",
+      "poster": "/assets/posters/elf-lip-stain-swatch.webp",
+      "category": "Texture + Swatches",
+      "platform": "tiktok",
+      "post": "https://www.tiktok.com/@kamyapping/video/7709288442378685748"
+    },
+    {
+      "video": "/assets/clips/soft-glam-transition.mp4",
+      "poster": "/assets/posters/soft-glam-transition.webp",
+      "category": "Transitions",
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/Df0_GwvR-0w/"
+    },
+    {
+      "video": "/assets/clips/roundlab-washing-like-a-man.mp4",
+      "poster": "/assets/posters/roundlab-washing-like-a-man.webp",
+      "category": "Funny + Relatable",
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/DglTMKOR1AZ/"
+    },
+    {
+      "video": "/assets/clips/skincare-vs-makeup.mp4",
+      "poster": "/assets/posters/skincare-vs-makeup.webp",
+      "category": "",
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/DgbI3qFRLWK/"
+    },
+    {
+      "video": "/assets/clips/fully-foam-missed-calls.mp4",
+      "poster": "/assets/posters/fully-foam-missed-calls.webp",
+      "category": "Funny + Relatable",
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/Df8HMsgxKTG/"
+    },
+    {
+      "video": "/assets/clips/elf-eyeshadow-cream-sugar.mp4",
+      "poster": "/assets/posters/elf-eyeshadow-cream-sugar.webp",
+      "category": "Texture + Swatches",
+      "platform": "tiktok",
+      "post": "https://www.tiktok.com/@kamyapping/video/7712324921191435572"
+    },
+    {
+      "video": "/assets/clips/november-recap.mp4",
+      "poster": "/assets/posters/november-recap.webp",
+      "category": "",
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/Df0bqPERaH-/"
+    },
+    {
+      "video": "/assets/clips/arencia-duo.mp4",
+      "poster": "/assets/posters/arencia-duo.webp",
+      "category": "Transitions",
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/DhMJ7NixYnw/"
+    },
+    {
+      "video": "/assets/clips/cetaphil-unboxing.mp4",
+      "poster": "/assets/posters/cetaphil-unboxing.webp",
+      "category": "Unboxing / Haul",
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/Df-TJVaBJuv/"
+    },
+    {
+      "video": "/assets/clips/fully-product-process-texture.mp4",
+      "poster": "/assets/posters/fully-product-process-texture.webp",
+      "category": "Texture + Swatches",
+      "platform": "instagram",
+      "post": "https://www.instagram.com/kamyapping/reel/Dg9GnplxUCg/"
+    },
+    {
+      "video": "/assets/clips/elf-eyeshadow-trio.mp4",
+      "poster": "/assets/posters/elf-eyeshadow-trio.webp",
+      "category": "Texture + Swatches",
+      "platform": "tiktok",
+      "post": "https://www.tiktok.com/@kamyapping/video/7709672201628290305"
     }
   ],
   "videos_shown_first": 8,
   "categories": [
+    "Talking to Camera",
     "Product Review",
     "Tutorial",
     "Before / After",
-    "Talking to Camera",
-    "Unboxing / Haul",
-    "Voiceover Ad",
-    "AM / PM Routine",
     "Honest First Impressions",
+    "Voiceover Ad",
+    "Transitions",
+    "Texture + Swatches",
+    "Unboxing / Haul",
+    "Funny + Relatable",
+    "AM / PM Routine",
     "Fragrance Review"
   ],
   "headshots": [
@@ -284,10 +413,10 @@
       "background": ""
     },
     {
-      "name": "Unjunkd",
-      "logo": "/assets/photos/logo-unjunkd.webp",
-      "shape": "circle",
-      "background": "#3B3833"
+      "name": "Un-Junked",
+      "logo": "/assets/photos/logo-un-junked.webp",
+      "shape": "rectangle",
+      "background": "#F7F2E8"
     },
     {
       "name": "Veganifect",
