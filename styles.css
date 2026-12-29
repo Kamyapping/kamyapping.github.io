@@ -247,7 +247,7 @@ html.at-end{background:var(--ink)} /* past the footer, phones show the page colo
 }
 
 /* Safari blanks this very wide moving strip on phones and iPads */
-@media (max-width:1060px){.marquee{display:none}#contact{padding-bottom:64px}}
+@media (max-width:1060px),(hover:none){.marquee{display:none}#contact{padding-bottom:64px}}
 
 /* ---------- phone ---------- */
 @media (max-width:760px){
